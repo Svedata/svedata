@@ -1,7 +1,7 @@
 # Svedata
 
 A TypeScript SDK for Swedish government open APIs — one install,
-typesafe access to fourteen sources, consistent `{ data, meta }` envelope
+typesafe access to seventeen sources, consistent `{ data, meta }` envelope
 across all of them.
 
 ## Install
@@ -45,7 +45,7 @@ errors (e.g. a missing API key for Trafikverket).
 
 ## Sources
 
-Fourteen sources. Only Trafikverket needs an API key; every other source
+Seventeen sources. Only Trafikverket needs an API key; every other source
 works out of the box.
 
 | Namespace | Organisation | Data | Key | Licence / terms | Attribution |
@@ -64,6 +64,9 @@ works out of the box.
 | `skolverket` | Skolverket (Susa-navet) | Education offerings, events, providers | No | [CC0](https://www.skolverket.se/om-skolverket/webbplatser-och-tjanster/oppna-data/api-for-utbildningstillfallen-susa-navet) | Optional |
 | `visitsweden` | Visit Sweden | Tourism: lodging, food, events, places | No | Open data, no named licence — [see note](#visit-sweden--tourism-data) | Recommended |
 | `hav` | Havs- och vattenmyndigheten | Bathing waters, sample results, water temperature forecasts | No | [HaV open data terms](https://www.havochvatten.se/data-kartor-och-rapporter/data-och-statistik/data-och-apier/api-badplatser-och-badvatten.html) — no named data licence | "Havs- och vattenmyndigheten" |
+| `livsmedelsverket` | Livsmedelsverket | Food composition database: names, nutrient values | No | [CC BY 4.0](https://www.livsmedelsverket.se/om-oss/psidata/livsmedelsdatabasen/) | "Livsmedelsverket" |
+| `sgu` | Sveriges geologiska undersökning | Groundwater stations and observed groundwater levels | No | [CC0](https://www.sgu.se/produkter-och-tjanster/geologiska-data/om-geologiska-data/licensvillkor/) | Optional ("Källa: SGU") |
+| `trafikanalys` | Trafikanalys | Official transport statistics: vehicles, registrations, accidents | No | [Free reuse with attribution](https://www.trafa.se/sidor/oppen-data-api/) — no named licence | "Källa: Trafikanalys" |
 
 Licence links point to each organisation's own terms. Svedata's MIT
 licence covers the SDK code only, not the data you fetch with it.
@@ -226,6 +229,47 @@ await svedata.hav.forecasts({ municipality: '1280' });                 // water 
 HaV's bathing water API v2, open with no key (1000 requests per minute).
 HaV's terms put the API specification under CC0 and refer to its website
 for the data; no named data licence was found. Credit HaV as the source.
+
+### Livsmedelsverket — food composition
+
+```ts
+await svedata.livsmedelsverket.search('havregryn');           // find foods by name
+await svedata.livsmedelsverket.food(702);                      // oats, with 60 nutrient values per 100 g
+await svedata.livsmedelsverket.foods({ limit: 50, offset: 0 }); // browse the catalogue
+```
+
+Livsmedelsverket's food database (Livsmedelsdatabasen), CC BY 4.0: credit
+Livsmedelsverket. The API has no search, so `search()` reads the whole
+catalogue (about 1.5 MB, six requests) and filters it locally. It caches
+the catalogue in memory for an hour (`meta.cached`).
+
+### SGU — groundwater
+
+```ts
+await svedata.sgu.groundwaterStations({ municipality: '1280' });      // Malmö
+await svedata.sgu.groundwaterStations({ county: '12', limit: 500 });  // Skåne
+await svedata.sgu.groundwaterLevels('1_7');                            // last 365 days, newest first
+await svedata.sgu.groundwaterLevels('1_7', { from: '2025-01-01', to: '2025-12-31' });
+```
+
+SGU's open groundwater monitoring data (OGC API Features), CC0. The API
+cannot sort, so svedata reads the date range and sorts locally. Stations
+logging every four hours give about 2200 rows a year; above 5000 rows the
+result is flagged `complete: false`. The private wells register is not
+included.
+
+### Trafikanalys — transport statistics
+
+```ts
+await svedata.trafikanalys.products();                                  // what is published
+await svedata.trafikanalys.structure('t10011');                         // variables and measures of "Bussar"
+await svedata.trafikanalys.data('t10011', ['itrfslut', 'ar:2023,2024', 'drivm']);
+```
+
+Trafikanalys' statistics API. Free to reuse without registration; credit
+"Källa: Trafikanalys" when you pass the figures on unchanged (not once you
+have processed them). No named licence. An unknown filter value such as
+`ar:1900` makes the API answer 500, which becomes `upstream_error`.
 
 ## Why this exists
 

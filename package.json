@@ -2,7 +2,7 @@
   "name": "svedata",
   "private": true,
   "version": "0.0.0",
-  "description": "TypeScript SDK for 14 Swedish public data APIs, with a consistent typed envelope.",
+  "description": "TypeScript SDK for 17 Swedish public data APIs, with a consistent typed envelope.",
   "license": "MIT",
   "type": "module",
   "engines": {

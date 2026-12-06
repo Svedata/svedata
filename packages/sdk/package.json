@@ -1,7 +1,7 @@
 {
   "name": "@svedata/data",
-  "version": "0.2.0",
-  "description": "TypeScript SDK for 14 Swedish public data APIs: weather, statistics, energy, education, tourism and more.",
+  "version": "0.3.0",
+  "description": "TypeScript SDK for 17 Swedish public data APIs: weather, statistics, energy, education, tourism, food, geology, transport and more.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -55,6 +55,9 @@
     "skolverket",
     "visitsweden",
     "hav",
+    "livsmedelsverket",
+    "sgu",
+    "trafikanalys",
     "svedata"
   ]
 }

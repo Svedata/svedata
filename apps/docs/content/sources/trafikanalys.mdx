@@ -1,0 +1,61 @@
+---
+title: Trafikanalys
+description: Officiell transportstatistik från Trafikanalys
+---
+
+# Trafikanalys
+
+Trafikanalys statistik-API på `api.trafa.se/api`. Ingen API-nyckel och
+ingen registrering. Produkterna täcker bland annat fordonsbestånd,
+nyregistreringar, körkort, trafikskador, sjötrafik och tågs punktlighet.
+
+**Villkor:** fri användning, men ange källan ("Källa: Trafikanalys") när
+du sprider statistiken oförändrad. Har du bearbetat den själv ska du inte
+ange Trafikanalys som källa, och du får inte beskriva din tjänst som ett
+samarbete med myndigheten. Se
+[Trafikanalys villkor](https://www.trafa.se/sidor/oppen-data-api/).
+Ingen namngiven CC-licens finns. Myndigheten rekommenderar cachning.
+
+## Arbetsflöde
+
+Varje produkt har egna variabler och mått, så det finns tre steg:
+
+```ts
+const { data: products } = await svedata.trafikanalys.products();
+// products.products[0] = { id: 't10011', name: 'Bussar' }   // namn är inte unika
+
+const { data: structure } = await svedata.trafikanalys.structure('t10011');
+// structure.variables = [{ id: 'ar', label: 'År', values: [{ id: 'senaste', ... }, ...] }, ...]
+// structure.measures  = [{ id: 'itrfslut', label: 'Antal i trafik', description: '...' }, ...]
+
+const { data } = await svedata.trafikanalys.data('t10011', ['itrfslut', 'ar:2023,2024', 'drivm']);
+// data.columns = [{ id: 'ar', kind: 'dimension', ... }, { id: 'itrfslut', kind: 'measure', ... }]
+// data.rows[0] = { ar: '2023', drivm: 'Bensin', itrfslut: 34 }
+```
+
+`selection` är mått och variabler. En variabel kan filtreras med
+`variabel:värde1,värde2`. Filternyckelord som `ar:senaste` (senaste året)
+och `ar:forra` (föregående) finns i `structure()`.
+
+Alla metoder tar `lang: 'sv' | 'en'` (default `'sv'`). På engelska kortar
+API:t vissa etiketter till id:n, t.ex. `Ar`.
+
+## Egenheter som hanteras åt dig
+
+- Dimensioner kommer som etiketter ("Bensin"), mått som tal. API:ts
+  formaterade värde (`14 322` med hårt mellanslag) används inte.
+- Okända produkter och variabler rapporteras av API:t i `Errors` med
+  HTTP 200. SDK:n gör om det till `not_found`.
+- Ett okänt **filtervärde**, t.ex. `ar:1900`, ger HTTP 500 med en .NET
+  stack trace i API:t. SDK:n ger `upstream_error` och skickar aldrig
+  vidare svarstexten. Slå upp giltiga värden med `structure()`.
+- Produkt-id och markörer valideras (`[A-Za-z0-9_]`, `:` och `,`) innan
+  de sätts ihop med `|`, så en markör kan inte smuggla in en till.
+- Hierarkier (`H`) i `structure()` tas inte med ännu.
+
+## Felhantering
+
+- Okänd produkt eller variabel, ogiltigt id eller inga rader → `{ data: null, meta: { error: 'not_found' } }`
+- 429 → `{ data: null, meta: { rate_limit_remaining: 0, error: 'rate_limited' } }`
+- Serverfel (inklusive okänt filtervärde), tidsgräns (30 s) eller trasig body → `upstream_error`
+- Inga exceptions

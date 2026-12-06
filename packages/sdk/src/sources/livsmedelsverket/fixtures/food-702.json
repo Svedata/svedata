@@ -1,0 +1,27 @@
+{
+    "livsmedelsTypId": 1,
+    "livsmedelsTyp": "Analyserat",
+    "nummer": 702,
+    "version": "2026-06-29T00:36:49.773",
+    "namn": "Havregryn fullkorn",
+    "vetenskapligtNamn": "Avena sativa L.",
+    "projekt": "2016 Spannmål",
+    "analys": "I det analyserade provet från 2016 ingår: Axa (33 %), Gyllenhammar (18 %), Coop änglamark ekologiska (12 %), Garant (10 %), Ica (8 %), Coop (7 %), Favorit (7 %), Coop X-tra (6 %).",
+    "links": [
+        {
+            "href": "/api/v1/livsmedel/702/naringsvarden?sprak=1",
+            "rel": "naringvarden",
+            "method": "GET"
+        },
+        {
+            "href": "/api/v1/livsmedel/702/klassificeringar?sprak=1",
+            "rel": "klassificeringar",
+            "method": "GET"
+        },
+        {
+            "href": "/api/v1/livsmedel/702/ravaror?sprak=1",
+            "rel": "ravaror",
+            "method": "GET"
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@svedata/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Command-line client for Svedata. Currently supports SMHI weather queries.",
   "license": "MIT",
   "repository": {

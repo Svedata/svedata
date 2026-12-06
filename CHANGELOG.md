@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+## 0.3.0 - 2026-12-06
+
+Three more keyless sources, taking the SDK from fourteen to seventeen:
+
+- **`svedata.livsmedelsverket`** — Livsmedelsverket's food database:
+  `search()` by name, `food(number)` with all nutrient values, and
+  `foods()` for paging the catalogue. The API has no search, so `search()`
+  reads the catalogue once and caches it for an hour. CC BY 4.0.
+- **`svedata.sgu`** — SGU groundwater monitoring: `groundwaterStations()`
+  by county or municipality and `groundwaterLevels(station)` newest
+  first. The server cannot sort, so the SDK pages through the date range
+  and sorts locally. CC0. The private wells register is left out.
+- **`svedata.trafikanalys`** — Trafikanalys transport statistics:
+  `products()`, `structure(product)` and `data(product, selection)`.
+  Free reuse with attribution; no named licence.
+
+`@svedata/mcp` gains tool definitions for the new sources (the package
+still has no server). The CLI is unchanged. README and package
+descriptions now list 17 sources. Versions of all four
+publishable packages and the lockfile are aligned at 0.3.0.
+
 ## 0.2.0
 
 Four more keyless sources, taking the SDK from ten to fourteen:

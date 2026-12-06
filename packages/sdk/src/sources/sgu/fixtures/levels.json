@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "nivaer.221",
+      "geometry": null,
+      "properties": {
+        "rowid": 221,
+        "platsbeteckning": "1000_2",
+        "obsdatum": "2015-11-13T00:00:00Z",
+        "grundvattenniva_m_urok": 3.01,
+        "grundvattenniva_m_o_h": 71.99,
+        "grundvattenniva_m_u_markyta": 3,
+        "metod_for_matning": "klucklod",
+        "nivaanmarkning": null,
+        "lastupdate": "2020-01-23T16:52:41.570Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nivaer.2688",
+      "geometry": null,
+      "properties": {
+        "rowid": 2688,
+        "platsbeteckning": "1000_2",
+        "obsdatum": "2015-03-03T00:00:00Z",
+        "grundvattenniva_m_urok": 1.26,
+        "grundvattenniva_m_o_h": 73.74,
+        "grundvattenniva_m_u_markyta": 1.25,
+        "metod_for_matning": "klucklod",
+        "nivaanmarkning": null,
+        "lastupdate": "2020-01-23T16:52:41.570Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nivaer.231871",
+      "geometry": null,
+      "properties": {
+        "rowid": 231871,
+        "platsbeteckning": "1000_2",
+        "obsdatum": "2015-04-07T00:00:00Z",
+        "grundvattenniva_m_urok": 1.56,
+        "grundvattenniva_m_o_h": 73.44,
+        "grundvattenniva_m_u_markyta": 1.55,
+        "metod_for_matning": "klucklod",
+        "nivaanmarkning": null,
+        "lastupdate": "2020-01-23T16:52:41.570Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nivaer.551525",
+      "geometry": null,
+      "properties": {
+        "rowid": 551525,
+        "platsbeteckning": "1000_2",
+        "obsdatum": "2015-09-04T00:00:00Z",
+        "grundvattenniva_m_urok": 2.77,
+        "grundvattenniva_m_o_h": 72.23,
+        "grundvattenniva_m_u_markyta": 2.76,
+        "metod_for_matning": "klucklod",
+        "nivaanmarkning": null,
+        "lastupdate": "2020-01-23T16:52:41.570Z"
+      }
+    }
+  ],
+  "totalFeatures": 4,
+  "numberMatched": 4,
+  "numberReturned": 4,
+  "timeStamp": "2026-12-06T14:42:59.743Z",
+  "crs": null
+}

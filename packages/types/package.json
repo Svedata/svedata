@@ -1,7 +1,7 @@
 {
   "name": "@svedata/types",
-  "version": "0.2.0",
-  "description": "Shared TypeScript types for Svedata — 14 Swedish public data APIs.",
+  "version": "0.3.0",
+  "description": "Shared TypeScript types for Svedata — 17 Swedish public data APIs.",
   "license": "MIT",
   "repository": {
     "type": "git",
