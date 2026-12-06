@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-06
+
 Three more keyless sources, taking the SDK from fourteen to seventeen:
 
 - **`svedata.livsmedelsverket`** — Livsmedelsverket's food database:
@@ -18,7 +20,8 @@ Three more keyless sources, taking the SDK from fourteen to seventeen:
 
 `@svedata/mcp` gains tool definitions for the new sources (the package
 still has no server). The CLI is unchanged. README and package
-descriptions now list 17 sources. Versions are not bumped.
+descriptions now list 17 sources. Versions of all four
+publishable packages and the lockfile are aligned at 0.3.0.
 
 ## 0.2.0
 
