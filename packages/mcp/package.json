@@ -1,7 +1,7 @@
 {
   "name": "@svedata/mcp",
   "version": "0.2.0",
-  "description": "Svedata MCP tool definitions and SDK re-export. Currently exposes the SMHI weather tool.",
+  "description": "Svedata MCP tool definitions and SDK re-export. Tools: SMHI weather, Livsmedelsverket food data, SGU groundwater and Trafikanalys transport statistics.",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -566,6 +566,43 @@ separate blank nodes and literals vary between strings, objects and
 language arrays. Normalise at the boundary. User text goes into a Solr
 query, so escape Solr syntax and validate path ids before building URLs.
 
+## Lessons from Livsmedelsverket, SGU and Trafikanalys
+
+### An API without search can still be searched, once
+
+Livsmedelsverket's food API lists foods but cannot filter them by name.
+The whole catalogue is 2600 rows (1.5 MB). Page through it with a
+`totalRecords` check, filter locally, and cache it for an hour so the
+`cached` flag in the envelope means something. Never cache a partial read.
+
+### OGC API Features: test `sortby` and paging before relying on them
+
+SGU's server accepts `sortby` and ignores it, and `offset` too: the paging
+parameter is `startIndex`, found in the response's `next` link. Rows come
+back in storage order, which is not date order for manual readings. To get
+"newest first", read the whole date range page by page and sort in the
+SDK. Cap the number of pages and report `complete: false` past the cap;
+a silent first-1000-rows answer looked fine and was months out of date.
+
+### Filter language input is an injection surface
+
+SGU's `filter` is CQL text. Stations, codes and dates are checked against
+a strict pattern before they go into it, and invalid input returns
+`not_found` without a network call. The same goes for Trafikanalys, where
+`|` separates query parts.
+
+### Official APIs can answer 500 for bad input
+
+Trafikanalys answers an unknown filter value (`ar:1900`) with HTTP 500 and
+a .NET stack trace, but an unknown product or variable with HTTP 200 and an
+`Errors` array. Map both, and never pass a response body to the caller.
+
+### Open licence is not the same as open to everything
+
+SGU's wells register is CC0, yet each record is a private well with
+property designation and drilling address. It is left out of the SDK on
+purpose. Licence and personal data are separate questions.
+
 ---
 
 ## Process learnings
