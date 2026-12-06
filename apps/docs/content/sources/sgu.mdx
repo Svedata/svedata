@@ -1,0 +1,78 @@
+---
+title: Sveriges geologiska undersökning
+description: Grundvattenstationer och uppmätta grundvattennivåer från SGU
+---
+
+# Sveriges geologiska undersökning (SGU)
+
+SGU:s öppna data "Grundvattennivåer, observerade", som OGC API Features på
+`api.sgu.se/oppnadata/grundvattennivaer-observerade/ogc/features/v1`.
+Ingen API-nyckel.
+
+**Licens:** [CC0 1.0](https://www.sgu.se/produkter-och-tjanster/geologiska-data/om-geologiska-data/licensvillkor/).
+Att ange SGU som källa är god sed men inget krav. Kvaliteten på
+mätdata varierar; kontrollera dem innan du drar slutsatser.
+
+## Metoder
+
+### `svedata.sgu.groundwaterStations(options?)`
+
+SGU:s grundvattenstationer, filtrerade på `county` (tvåsiffrig länskod),
+`municipality` (kommunkod) och `limit` (1–1000, default 100).
+
+```ts
+const { data } = await svedata.sgu.groundwaterStations({ municipality: '1280' });
+// data.total = 3
+// data.stations[0] = {
+//   id: '1_6', name: 'Vellinge_6',
+//   municipality: 'Malmö', municipality_code: '1280',
+//   county: 'Skåne län', county_code: '12',
+//   aquifer: 'berg , slutet magasin', soil_type: 'moränlera',
+//   latitude: 55.51553958, longitude: 12.99815097,
+//   started: '1969-07-02', ended: '2015-12-11',
+// }
+```
+
+### `svedata.sgu.groundwaterLevels(station, options?)`
+
+Mätningar för en station, nyast först. `from` och `to` är `ÅÅÅÅ-MM-DD`
+(inklusive); utan `from` används de senaste 365 dagarna. `limit` kapar
+listan (default 100).
+
+```ts
+const { data } = await svedata.sgu.groundwaterLevels('1_7', { limit: 1 });
+// data.total = 2186, data.complete = true
+// data.levels[0] = {
+//   observed_at: '2026-12-05T00:00:00Z',
+//   level_masl: 18.907,             // m ö.h.
+//   level_below_ground_m: 10.398,   // m under markytan
+//   level_below_pipe_top_m: 10.698, // m under rörets överkant
+//   method: 'logger', remark: null,
+// }
+```
+
+## Egenheter som hanteras åt dig
+
+- API:t sorterar inte (`sortby` ignoreras) och datumfilter på hela
+  nivåtabellen är långsamma. SDK:n filtrerar därför på station och
+  datumintervall, läser alla sidor med `startIndex` och sorterar lokalt.
+- Läsningen stoppar efter 5 000 rader. Då är `complete` `false` och
+  `levels` en godtycklig delmängd; smalna av med `from` och `to`.
+  En station med mätning var fjärde timme ger cirka 2 200 rader per år.
+- Mätstationer med manuell avläsning kan sakna mätningar i intervallet.
+  Det ger `not_found`, inte ett fel. Prova en längre period.
+- Stations-id, koder och datum valideras innan de byggs in i filtret
+  (`'` och andra tecken stoppas), så inget kan injiceras i CQL-filtret.
+- GeoJSON-koordinater är `[lon, lat]`; SDK:n returnerar `latitude` och
+  `longitude` i WGS84.
+- Datum som SGU skriver `1996-04-29Z` blir `1996-04-29`.
+
+Brunnsregistret (`brunnar`) ingår inte. Det innehåller enskilda
+privata brunnar med fastighetsbeteckning och borradress.
+
+## Felhantering
+
+- Inga träffar, ogiltig kod, ogiltigt id eller ogiltigt datum → `{ data: null, meta: { error: 'not_found' } }`
+- 429 → `{ data: null, meta: { rate_limit_remaining: 0, error: 'rate_limited' } }`
+- Serverfel, tidsgräns (60 s), trasig body eller post utan datum → `upstream_error`
+- Inga exceptions

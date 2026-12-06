@@ -13,6 +13,7 @@ import { skolverket } from './sources/skolverket/index.js';
 import { visitsweden } from './sources/visitsweden/index.js';
 import { hav } from './sources/hav/index.js';
 import { livsmedelsverket } from './sources/livsmedelsverket/index.js';
+import { sgu } from './sources/sgu/index.js';
 
 export const svedata = {
   smhi,
@@ -30,6 +31,7 @@ export const svedata = {
   visitsweden,
   hav,
   livsmedelsverket,
+  sgu,
 } as const;
 
 export type {
@@ -109,6 +111,10 @@ export type {
   LivsmedelsverketFoodList,
   LivsmedelsverketNutrient,
   LivsmedelsverketFood,
+  SguGroundwaterStation,
+  SguGroundwaterStationList,
+  SguGroundwaterLevel,
+  SguGroundwaterLevels,
 } from '@svedata/types';
 
 export default svedata;
