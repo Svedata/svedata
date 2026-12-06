@@ -12,6 +12,7 @@ import { svk } from './sources/svk/index.js';
 import { skolverket } from './sources/skolverket/index.js';
 import { visitsweden } from './sources/visitsweden/index.js';
 import { hav } from './sources/hav/index.js';
+import { livsmedelsverket } from './sources/livsmedelsverket/index.js';
 
 export const svedata = {
   smhi,
@@ -28,6 +29,7 @@ export const svedata = {
   skolverket,
   visitsweden,
   hav,
+  livsmedelsverket,
 } as const;
 
 export type {
@@ -102,6 +104,11 @@ export type {
   HavForecastPoint,
   HavForecast,
   HavForecastList,
+  LivsmedelsverketLang,
+  LivsmedelsverketFoodSummary,
+  LivsmedelsverketFoodList,
+  LivsmedelsverketNutrient,
+  LivsmedelsverketFood,
 } from '@svedata/types';
 
 export default svedata;

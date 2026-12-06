@@ -1,0 +1,68 @@
+---
+title: Livsmedelsverket
+description: Livsmedelsdatabasen med näringsvärden för över 2 600 livsmedel
+---
+
+# Livsmedelsverket
+
+Livsmedelsverkets livsmedelsdatabas på
+`dataportal.livsmedelsverket.se/livsmedel/api/v1`. Ingen API-nyckel.
+Varje livsmedel har över 50 näringsvärden per 100 g ätlig del.
+
+**Licens:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.sv).
+Ange Livsmedelsverket som källa, enligt
+[Livsmedelsverkets villkor](https://www.livsmedelsverket.se/om-oss/psidata/livsmedelsdatabasen/).
+
+## Metoder
+
+### `svedata.livsmedelsverket.search(query, options?)`
+
+Söker på namn. Alla ord i `query` måste finnas i namnet, oavsett
+versaler.
+
+```ts
+const { data } = await svedata.livsmedelsverket.search('havregryn', { limit: 5 });
+// data.total = 6
+// data.foods[0] = {
+//   number: 677, name: 'Havregrynsgröt fullkorn', scientific_name: 'Avena sativa L.',
+//   type: 'calculated', preparation: 'Kokning', project: '2014 Beräknade livsmedel', ...
+// }
+```
+
+### `svedata.livsmedelsverket.food(number, options?)`
+
+Ett livsmedel med alla näringsvärden.
+
+```ts
+const { data } = await svedata.livsmedelsverket.food(702); // Havregryn fullkorn
+const kcal = data?.nutrients.find((n) => n.unit === 'kcal');
+// kcal = { name: 'Energi (kcal)', code: 'ENERC', value: 375, unit: 'kcal',
+//          basis: '100 g ätlig del', value_type: 'Bästa skattning', ... }
+```
+
+### `svedata.livsmedelsverket.foods(options?)`
+
+En sida av katalogen: `limit` (1–500, default 50) och `offset` (från 0).
+
+Alla metoder tar `lang: 'sv' | 'en'` (default `'sv'`).
+
+## Egenheter som hanteras åt dig
+
+- API:t saknar sökning. `search()` hämtar hela katalogen (cirka 2 600
+  livsmedel, 1,5 MB, sex anrop) och filtrerar lokalt. Katalogen
+  cachas i minnet i en timme per språk; då är `meta.cached` `true`.
+- Energi i kJ och kcal har samma `code` (`ENERC`). Skilj dem på `unit`.
+- Ett värde som är noll (`Logisk nolla`, `Inget fynd`) är ett riktigt
+  `0`, inte ett saknat värde. Se `value_type`.
+- Tomt vetenskapligt namn och saknad tillagningsmetod blir `null`.
+- `type` är `analysed` (laboratorieanalys) eller `calculated`
+  (beräknat från recept).
+
+## Felhantering
+
+- Okänt eller ogiltigt nummer → `{ data: null, meta: { error: 'not_found' } }`
+- Inga träffar i `search()` → `not_found`
+- 429 → `{ data: null, meta: { rate_limit_remaining: 0, error: 'rate_limited' } }`
+- Serverfel, tidsgräns (30 s), trasig body eller en katalog som inte
+  går att läsa helt → `upstream_error`
+- Inga exceptions
