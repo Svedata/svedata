@@ -1,0 +1,15 @@
+{
+  "Header": {
+    "Column": [],
+    "Description": null
+  },
+  "Rows": [],
+  "Errors": ["Entiten xxx hittades inte i strukturen."],
+  "Description": null,
+  "Name": null,
+  "OriginalName": null,
+  "Notes": null,
+  "NextPublishDate": "0001-01-01T00:00:00",
+  "ActiveFrom": "0001-01-01T00:00:00",
+  "ValidatedRequestType": null
+}

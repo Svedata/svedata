@@ -14,6 +14,7 @@ import { visitsweden } from './sources/visitsweden/index.js';
 import { hav } from './sources/hav/index.js';
 import { livsmedelsverket } from './sources/livsmedelsverket/index.js';
 import { sgu } from './sources/sgu/index.js';
+import { trafikanalys } from './sources/trafikanalys/index.js';
 
 export const svedata = {
   smhi,
@@ -32,6 +33,7 @@ export const svedata = {
   hav,
   livsmedelsverket,
   sgu,
+  trafikanalys,
 } as const;
 
 export type {
@@ -115,6 +117,15 @@ export type {
   SguGroundwaterStationList,
   SguGroundwaterLevel,
   SguGroundwaterLevels,
+  TrafikanalysLang,
+  TrafikanalysProduct,
+  TrafikanalysProductList,
+  TrafikanalysValue,
+  TrafikanalysVariable,
+  TrafikanalysMeasure,
+  TrafikanalysStructure,
+  TrafikanalysColumn,
+  TrafikanalysTable,
 } from '@svedata/types';
 
 export default svedata;

@@ -36,3 +36,4 @@ export * from './visitsweden.js';
 export * from './hav.js';
 export * from './livsmedelsverket.js';
 export * from './sgu.js';
+export * from './trafikanalys.js';
